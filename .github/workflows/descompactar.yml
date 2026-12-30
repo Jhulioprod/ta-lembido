@@ -1,0 +1,20 @@
+name: Descompactar assets
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  descompactar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descompactar
+        run: |
+          mkdir -p assets
+          for z in part_aa.zip part_ab.zip part_ac.zip part_ad.zip; do unzip -o "$z" -d assets; done
+          rm -f part_aa.zip part_ab.zip part_ac.zip part_ad.zip
+          git config user.name "Jhulioprod"
+          git config user.email "jhuliojbl@gmail.com"
+          git add -A
+          git commit -m "Adicionar imagens do site"
+          git push
